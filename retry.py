@@ -1,24 +1,23 @@
 from functools import wraps
 from typing import Callable
-from typing import Any
 import random
 
 
-def retry(f: Callable) -> Callable:
+def retry(f: Callable[[], int]) -> Callable[[], int]:
     @wraps(f)
-    def wrapper(*args: Any, **kwds: Any) -> Any:
+    def wrapper() -> int:
         """
         keeps calling function until it returns not None
         """
-        out = f(*args, **kwds)
+        out = f()
         while out is None:
-            out = f(*args, **kwds)
+            out = f()
         return out
     return wrapper
 
 
 @retry
-def return_three() -> Any:
+def return_three() -> int:
     """
     return 3 or None, randomly
     """
