@@ -10,9 +10,10 @@ def retry(f: Callable[[], int]) -> Callable[[], int]:
         keeps calling function until it returns not None
         """
         out = f()
-        while out is None:
+        while True:
             out = f()
-        return out
+            if out is not None:
+                return out
     return wrapper
 
 
